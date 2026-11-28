@@ -1,11 +1,10 @@
+//go:build js && wasm
+
 package main
 
-import (
-	"github.com/iimos/ucum"
-	"syscall/js"
-)
+import "syscall/js"
 
-// validateUCUM function that checks the input text
+// validateUCUM is the JavaScript binding for validateUnit.
 func validateUCUM(this js.Value, inputs []js.Value) interface{} {
 	if len(inputs) == 0 {
 		return js.ValueOf(map[string]interface{}{
@@ -14,27 +13,45 @@ func validateUCUM(this js.Value, inputs []js.Value) interface{} {
 		})
 	}
 
-	inputText := inputs[0].String()
+	res := validateUnit(inputs[0].String())
+	return js.ValueOf(map[string]interface{}{
+		"valid":  res.Valid,
+		"reason": res.Reason,
+	})
+}
 
-	_, err := ucum.Parse([]byte(inputText))
-
-	if err != nil {
+// convertUCUM is the JavaScript binding for convertValue.
+// Inputs: value (string), from unit (string), to unit (string).
+func convertUCUM(this js.Value, inputs []js.Value) interface{} {
+	if len(inputs) < 3 {
 		return js.ValueOf(map[string]interface{}{
-			"valid":  false,
-			"reason": err.Error(),
+			"ok":    false,
+			"error": "Expected value, source unit and target unit",
+		})
+	}
+
+	res := convertValue(inputs[0].String(), inputs[1].String(), inputs[2].String())
+	if !res.OK {
+		return js.ValueOf(map[string]interface{}{
+			"ok":    false,
+			"error": res.Error,
 		})
 	}
 
 	return js.ValueOf(map[string]interface{}{
-		"valid":  true,
-		"reason": "UCUM is valid",
+		"ok":    true,
+		"value": res.Value,
+		"from":  res.From,
+		"to":    res.To,
+		"exact": res.Exact,
 	})
 }
 
 func main() {
-	// Expose validateUCUM function to JavaScript
+	// Expose the functions to JavaScript.
 	js.Global().Set("validateUCUM", js.FuncOf(validateUCUM))
+	js.Global().Set("convertUCUM", js.FuncOf(convertUCUM))
 
-	// Keep the Go program running
+	// Keep the Go program running.
 	select {}
 }
