@@ -3,7 +3,106 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>UCUM Validator &amp; Converter</title>
+    <title>UCUM Validator &amp; Unit Converter — Online Unit Conversion</title>
+    <meta name="description" content="Validate UCUM codes and convert units of measure — metric, imperial, clinical and scientific — with exact arithmetic in your browser. Free, no sign-up.">
+    <link rel="canonical" href="https://iimos.github.io/ucum-validator/">
+    <meta name="robots" content="index, follow">
+    <meta name="theme-color" content="#4CAF50">
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="UCUM Validator &amp; Converter">
+    <meta property="og:title" content="UCUM Validator &amp; Unit Converter">
+    <meta property="og:description" content="Validate UCUM codes and convert values between units of measure online. Exact conversions, no upload — everything runs in your browser.">
+    <meta property="og:url" content="https://iimos.github.io/ucum-validator/">
+    <meta property="og:locale" content="en_US">
+    <meta property="og:image" content="https://iimos.github.io/ucum-validator/og-image.png">
+    <meta property="og:image:type" content="image/png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="UCUM Validator &amp; Converter — validate UCUM codes and convert units of measure in your browser">
+
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="UCUM Validator &amp; Unit Converter">
+    <meta name="twitter:description" content="Validate UCUM codes and convert values between units of measure online. Exact conversions, no upload — everything runs in your browser.">
+    <meta name="twitter:image" content="https://iimos.github.io/ucum-validator/og-image.png">
+    <meta name="twitter:image:alt" content="UCUM Validator &amp; Converter">
+
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@graph": [
+            {
+                "@type": "WebApplication",
+                "@id": "https://iimos.github.io/ucum-validator/#app",
+                "name": "UCUM Validator & Converter",
+                "url": "https://iimos.github.io/ucum-validator/",
+                "description": "Validate Unified Code for Units of Measure (UCUM) expressions and convert values between metric, imperial, clinical and scientific units. Exact rational arithmetic, runs entirely in the browser.",
+                "applicationCategory": "UtilitiesApplication",
+                "operatingSystem": "Any",
+                "browserRequirements": "Requires JavaScript and WebAssembly",
+                "offers": {
+                    "@type": "Offer",
+                    "price": "0",
+                    "priceCurrency": "USD"
+                },
+                "featureList": [
+                    "Validate UCUM unit codes",
+                    "Convert values between units of measure",
+                    "Exact rational conversions",
+                    "Temperature conversions (Celsius, Fahrenheit, Kelvin)",
+                    "Clinical units such as mg/dL and mmol/L"
+                ]
+            },
+            {
+                "@type": "FAQPage",
+                "@id": "https://iimos.github.io/ucum-validator/#faq",
+                "mainEntity": [
+                    {
+                        "@type": "Question",
+                        "name": "What is UCUM?",
+                        "acceptedAnswer": {
+                            "@type": "Answer",
+                            "text": "UCUM (Unified Code for Units of Measure) is a machine-readable syntax for units of measure used in healthcare and scientific data exchange, such as HL7 FHIR and LOINC. Examples of UCUM codes are kg/m2, mm[Hg], Cel, [degF] and mg/dL."
+                        }
+                    },
+                    {
+                        "@type": "Question",
+                        "name": "How do I validate a UCUM code?",
+                        "acceptedAnswer": {
+                            "@type": "Answer",
+                            "text": "Type the expression into the validator field. The parser reports either that the code is valid or the exact error and its position, for example: unknown unit \"zzz\" at position 0."
+                        }
+                    },
+                    {
+                        "@type": "Question",
+                        "name": "Which units can I convert?",
+                        "acceptedAnswer": {
+                            "@type": "Answer",
+                            "text": "Any two UCUM units of the same dimension can be converted, including length, mass, volume, time, temperature, pressure, energy, power, electric and magnetic units, radiation, substance amounts, and compound units such as m/s, kg/m2, mg/dL and mmol/L."
+                        }
+                    },
+                    {
+                        "@type": "Question",
+                        "name": "Are the conversions exact?",
+                        "acceptedAnswer": {
+                            "@type": "Answer",
+                            "text": "Conversion factors are applied as exact rational numbers rather than floating point values. Results that terminate are shown exactly; other results are rounded to 15 significant digits and marked with the approximately equal sign."
+                        }
+                    },
+                    {
+                        "@type": "Question",
+                        "name": "Is my data sent to a server?",
+                        "acceptedAnswer": {
+                            "@type": "Answer",
+                            "text": "No. The UCUM implementation is compiled to WebAssembly and runs locally in the browser, so validation and conversion never leave the page."
+                        }
+                    }
+                ]
+            }
+        ]
+    }
+    </script>
     <style>
         * {
             box-sizing: border-box;
@@ -33,6 +132,10 @@
         .subtitle {
             margin: 0 0 24px;
             color: #666;
+        }
+
+        .subtitle a {
+            color: #2e7d32;
         }
 
         h2 {
@@ -281,6 +384,43 @@
             color: #2e7d32;
         }
 
+        .info {
+            font-size: 0.92rem;
+            line-height: 1.6;
+            color: #444;
+        }
+
+        .info p {
+            margin: 0 0 16px;
+        }
+
+        .info code {
+            padding: 1px 5px;
+            border-radius: 3px;
+            background: #f0f0f0;
+            font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+            font-size: 0.9em;
+        }
+
+        .info details {
+            border-top: 1px solid #f0f0f0;
+            padding: 10px 0;
+        }
+
+        .info summary {
+            font-weight: 600;
+            color: #333;
+            cursor: pointer;
+        }
+
+        .info details p {
+            margin: 8px 0 0;
+        }
+
+        .info a {
+            color: #2e7d32;
+        }
+
         @media (max-width: 560px) {
             body {
                 margin: 20px auto;
@@ -316,12 +456,19 @@
     </style>
 </head>
 <body>
-<div class="container">
-    <h1>UCUM Validator &amp; Converter</h1>
-    <p class="subtitle">Validate UCUM codes and convert values between units of measure.</p>
+<main class="container">
+    <noscript>
+        <p class="info">
+            <strong>JavaScript is required.</strong> Validation and conversion run locally in
+            your browser using WebAssembly, so the interactive tools are disabled without
+            JavaScript. You can still read about UCUM and unit conversion below.
+        </p>
+    </noscript>
+    <h1>UCUM Validator &amp; Unit Converter</h1>
+    <p class="subtitle">Validate <a href="https://ucum.org" target="_blank">UCUM</a> codes and convert values between units of measure &mdash; metric, imperial, clinical and scientific. Exact arithmetic, entirely in your browser.</p>
 
-    <section>
-        <h2>Validate a UCUM code</h2>
+    <section aria-labelledby="validateHeading">
+        <h2 id="validateHeading">Validate a UCUM code</h2>
         <label for="textInput">UCUM code</label>
         <input type="text" id="textInput" class="code-input" placeholder="e.g. kg/m2" autocomplete="off" disabled />
 
@@ -330,8 +477,8 @@
         </div>
     </section>
 
-    <section>
-        <h2>Convert a value</h2>
+    <section aria-labelledby="convertHeading">
+        <h2 id="convertHeading">Convert a value</h2>
         <form id="convertForm" novalidate>
             <fieldset id="conversionFields" disabled style="border: 0; margin: 0; padding: 0;">
                 <div class="convert-grid">
@@ -371,8 +518,91 @@
         </div>
     </section>
 
+    <section class="info" aria-labelledby="aboutHeading">
+        <h2 id="aboutHeading">About UCUM and unit conversion</h2>
+        <p>
+            <strong>UCUM</strong> (Unified Code for Units of Measure) is a machine-readable
+            syntax for units used in healthcare and scientific data exchange, for example in
+            HL7 FHIR and LOINC records. Instead of free-text labels like &ldquo;mg/dl&rdquo;
+            or &ldquo;mm Hg&rdquo;, UCUM defines a single unambiguous code for every unit,
+            such as <code>mg/dL</code> and <code>mm[Hg]</code>. A code can also be a compound
+            expression: <code>kg/m2</code> (body mass index), <code>m/s</code> (speed),
+            <code>mmol/L</code> (concentration) or <code>kW.h</code> (energy).
+        </p>
+        <p>
+            This tool does two things. The <strong>validator</strong> parses a UCUM expression
+            and tells you whether it is legal, and if not, exactly where the problem is. The
+            <strong>converter</strong> takes a number and two units of the same dimension and
+            computes the equivalent value &mdash; metres to feet, kilograms to pounds, Celsius
+            to Fahrenheit, mmHg to kPa, mg/dL to mmol/L and many more.
+        </p>
+        <p>
+            Conversions use exact rational arithmetic rather than floating point, so factors
+            such as 2.54&nbsp;cm per inch are applied without rounding error. Results that
+            cannot be written as a finite decimal are rounded to 15 significant digits and
+            marked with &asymp;. Numbers may be entered as <code>1.5</code>, <code>1,5</code>,
+            <code>1e-3</code> or <code>1/3</code>, and negative values are supported, which is
+            useful for temperatures.
+        </p>
+    </section>
+
+    <section class="info" aria-labelledby="faqHeading">
+        <h2 id="faqHeading">Frequently asked questions</h2>
+
+        <details>
+            <summary>What is UCUM?</summary>
+            <p>
+                UCUM (Unified Code for Units of Measure) is a machine-readable syntax for
+                units of measure used in healthcare and scientific data exchange, such as
+                HL7 FHIR and LOINC. Examples of UCUM codes are <code>kg/m2</code>,
+                <code>mm[Hg]</code>, <code>Cel</code>, <code>[degF]</code> and
+                <code>mg/dL</code>. See <a href="https://ucum.org" target="_blank">ucum.org</a>
+                for the specification.
+            </p>
+        </details>
+
+        <details>
+            <summary>How do I validate a UCUM code?</summary>
+            <p>
+                Type the expression into the validator field. The parser reports either that
+                the code is valid or the exact error and its position, for example:
+                <code>unknown unit "zzz" at position 0</code>.
+            </p>
+        </details>
+
+        <details>
+            <summary>Which units can I convert?</summary>
+            <p>
+                Any two UCUM units of the same dimension can be converted, including length,
+                mass, volume, time, temperature, pressure, energy, power, electric and
+                magnetic units, radiation, substance amounts, and compound units such as
+                <code>m/s</code>, <code>kg/m2</code>, <code>mg/dL</code> and
+                <code>mmol/L</code>.
+            </p>
+        </details>
+
+        <details>
+            <summary>Are the conversions exact?</summary>
+            <p>
+                Conversion factors are applied as exact rational numbers rather than floating
+                point values. Results that terminate are shown exactly; other results are
+                rounded to 15 significant digits and marked with the approximately equal
+                sign (&asymp;).
+            </p>
+        </details>
+
+        <details>
+            <summary>Is my data sent to a server?</summary>
+            <p>
+                No. The UCUM implementation is compiled to WebAssembly and runs locally in the
+                browser, so validation and conversion never leave the page.
+            </p>
+        </details>
+    </section>
+
     <footer class="footer">
         Powered by the <a href="https://github.com/iimos/ucum" target="_blank">iimos/ucum</a> library.
+        UCUM specification: <a href="https://ucum.org" target="_blank">ucum.org</a>.
     </footer>
 
     <datalist id="commonUnits">
@@ -469,7 +699,7 @@
         <option value="Mibit">mebibit (1024 Kibit)</option>
         <option value="Gibit">gibibit (1024 Mibit)</option>
     </datalist>
-</div>
+</main>
 
 <script src="wasm_exec.js"></script>
 <script>
