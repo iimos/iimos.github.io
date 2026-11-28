@@ -6,7 +6,7 @@ Measure): it validates UCUM unit codes and converts values between units.
 Everything runs locally in the browser — the UCUM implementation is compiled to
 WebAssembly, so no requests leave the page.
 
-Live: <https://iimos.github.io/ucum/>
+Live: <https://iimos.github.io/ucum-conv/>
 
 ## Features
 
