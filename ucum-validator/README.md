@@ -21,6 +21,9 @@ Live: <https://iimos.github.io/ucum-validator/>
   non-breaking spaces and apostrophes are ignored as digit separators.
 - **Convenience** — live conversion while typing, unit swap button, example
   chips, 76 common UCUM codes in an autocomplete list, and a copy button.
+- **Shareable links** — the value and both units are mirrored into the page URL
+  (`?value=100&from=Cel&to=%5BdegF%5D`), so a link opens the same conversion.
+  A **Copy link** button copies the current address.
 - Everything degrades gracefully: inputs and examples stay disabled until the
   WebAssembly module has loaded.
 
