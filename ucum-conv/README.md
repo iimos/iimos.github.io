@@ -1,7 +1,7 @@
-# UCUM Validator & Converter
+# UCUM Unit Converter & Validator
 
 A small browser tool for [UCUM](https://ucum.org) (Unified Code for Units of
-Measure): it validates UCUM unit codes and converts values between units.
+Measure): it converts values between units and validates UCUM unit codes.
 
 Everything runs locally in the browser — the UCUM implementation is compiled to
 WebAssembly, so no requests leave the page.
@@ -10,10 +10,10 @@ Live: <https://iimos.github.io/ucum-conv/>
 
 ## Features
 
-- **Validation** — checks whether a string is a valid UCUM unit expression and
-  reports the parser error with its position (`unknown unit "zzz" at position 0`).
 - **Conversion** — converts a number from one unit to another, including
   compound and annotated units (`kg/m2`, `mm[Hg]`, `[lb_av]`, `Cel`, `[degF]`).
+- **Validation** — checks whether a string is a valid UCUM unit expression and
+  reports the parser error with its position (`unknown unit "zzz" at position 0`).
 - **Exact arithmetic** — conversion factors are applied as rational numbers
   (`math/big.Rat`), not floats. Terminating decimals are printed exactly; other
   results are rounded to 15 significant digits and shown with `≈`.
